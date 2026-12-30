@@ -11,6 +11,7 @@
 
 #include <net/if.h>
 #include <poll.h>
+#include <pthread.h>
 #include <string.h>
 #include <unistd.h>
 #include <sys/ioctl.h>
@@ -77,6 +78,8 @@ bool AsyncCAN::Open() {
 
   // start io thread
   io_thread_ = std::thread([this]() { io_context_.run(); });
+  // capa finds the thread by this name.
+  pthread_setname_np(io_thread_.native_handle(), "can_io");
 
   return true;
 }
