@@ -18,6 +18,11 @@
 namespace westonrobot {
 class ProtocolDetector {
  public:
+  // The CAN thread calls back into this object, so it has to stop first.
+  ~ProtocolDetector() {
+    if (can_ != nullptr) can_->Close();
+  }
+
   bool Connect(std::string can_name);
 
   ProtocolVersion DetectProtocolVersion(uint32_t timeout_sec);
